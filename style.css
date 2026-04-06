@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap');
+
+:root {
+    --bg: #0f1115;
+    --accent: #00abd5;
+    --accent-glow: rgba(0, 171, 213, 0.6);
+    --text-white: #ffffff;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR --- */
+header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- LOGO WITH WIGGLE ANIMATION --- */
+.logo { 
+    width: 80px; 
+    filter: drop-shadow(0 0 10px var(--accent-glow)); 
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    /* This makes it play left and right */
+    animation: wiggle 0.3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.navigation ul { display: flex; list-style: none; gap: 2rem; }
+.navigation a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.navigation a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+.line { border: 0; height: 1px; background: rgba(255,255,255,0.05); }
+
+/* --- HERO --- */
+.hero {
+    max-width: 1200px;
+    margin: 4rem auto 6rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-title {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.85;
+    margin: 1.5rem 0 3rem;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 1.2rem 3.5rem;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 4px;
+    transition: 0.4s;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 30px var(--accent);
+    transform: translateY(-3px);
+}
+
+.heroimg { 
+    width: 100%; 
+    max-width: 480px; 
+    border-radius: 15px; 
+}
+
+/* --- ABOUT --- */
+.aboutme { background: #15181d; padding: 8rem 1.5rem; }
+.about-content { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 5rem; }
+.aboutmeimg { width: 38%; border-radius: 12px; }
+.bold-text { font-size: 4.5rem; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+.blue-glow { color: var(--accent); text-shadow: 0 0 25px var(--accent-glow); }
+.desc { font-size: 1.3rem; color: #b0b0b0; margin-top: 2rem; line-height: 1.6; }
+
+/* --- WORKS GRID --- */
+.works { padding: 10rem 1.5rem; text-align: center; }
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    max-width: 1200px;
+    margin: 5rem auto 0;
+}
+
+.glow-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.5s;
+    background: #1a1e23;
+}
+
+.glow-card img { 
+    width: 100%; 
+    aspect-ratio: 1920 / 1080; 
+    object-fit: cover; 
+    transition: 0.6s; 
+    opacity: 0.85; 
+}
+
+.glow-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 40px var(--accent-glow);
+}
+
+/* --- CONTACT --- */
+.contact-footer { padding: 8rem 1.5rem 4rem; text-align: center; }
+
+.ig-link-thick {
+    display: inline-block;
+    margin: 3rem 0;
+    padding: 1.5rem 4rem;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+    border: 6px solid var(--accent); 
+    border-radius: 15px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ig-link-thick:hover {
+    background: var(--accent);
+    box-shadow: 0 0 60px var(--accent), 0 0 20px var(--accent-glow);
+    transform: scale(1.1) rotate(-2deg);
+    color: #000;
+}
+
+.copy { margin-top: 5rem; opacity: 0.2; font-weight: 700; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+    .hero, .about-content { flex-direction: column; text-align: center; }
+    .heroimg, .aboutmeimg { width: 100%; max-width: 100%; margin-top: 3rem; }
+}
